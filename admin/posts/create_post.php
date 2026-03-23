@@ -1,4 +1,7 @@
 <?php
+session_start();
+if($_SESSION['user_id']){
+
     include "../layouts/navbar_side.php";
     include "../../dbconnect.php";
 
@@ -12,14 +15,14 @@
         $category_id = $_POST['category_id'];
         $description = $_POST['description'];
         //echo "$title <br> $category_id <br> $description";
-        $user_id = 1;
+        $user_id = $_SESSION['user_id'];
 
         $image_array = $_FILES['image'];
         //var_dump($image_array);
         if(isset($image_array) && $image_array['size'] > 0){
             $dir = '../images/';   //keep of folder
             $image_dir = $dir.$image_array['name']; //images/eg.jpg real save file
-            $image = 'admin/images/'.$image_array['name']; //save in database path
+            $image = 'images/'.$image_array['name']; //save in database path
             $tmp_name = $image_array['tmp_name'];
             move_uploaded_file($tmp_name,$image_dir);
         }
@@ -51,6 +54,7 @@
             <form action="<?php htmlspecialchars($_SERVER['PHP_SELF']) ?>" method="POST" enctype="multipart/form-data">
                 <div class = "ms-3 me-3 mt-3">
                     <div class="mb-3">
+                        <label for="title" class="form-label">Title</label>
                         <input type="text" class="form-control" id="title" name="title">
                     </div>
                     <div class = "mb-3">
@@ -81,5 +85,8 @@
 </div>
 
 <?php
-include "../layouts/footer.php";
+     include "../layouts/footer.php";
+}else{
+    header("location:../login.php");
+}
 ?>
